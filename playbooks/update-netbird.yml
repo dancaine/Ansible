@@ -1,7 +1,8 @@
 - hosts: all
-
   become: yes
   tasks:
     # Run Upgrade Netbird Script
     - name: Run Netbird Update Script
-      ansible.builtin.shell: /home/ubuntu/upgrade.sh
+      ansible.builtin.shell: upgrade.sh
+      args:
+      chdir: home/ubuntu/
