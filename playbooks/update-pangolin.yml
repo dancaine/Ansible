@@ -1,0 +1,41 @@
+- name: Update Pangolin stack
+  hosts: pangolin
+  become: true
+  vars:
+    pangolin_dir: /opt/pangolin
+    backup_dir: "/opt/pangolin-backups/{{ ansible_date_time.iso8601_basic_short }}"
+    pangolin_tag: "latest"   # pin a release tag; keep -ee / -postgresql suffixes
+    gerbil_tag: "latest"
+    traefik_tag: "latest"
+
+  tasks:
+    - name: Stop the stack
+      community.docker.docker_compose_v2:
+        project_src: "{{ pangolin_dir }}"
+        state: absent
+
+    - name: Back up Pangolin directory
+      ansible.builtin.copy:
+        src: "{{ pangolin_dir }}/"
+        dest: "{{ backup_dir }}/"
+        remote_src: true
+
+    - name: Update image tags in docker-compose.yml
+      ansible.builtin.replace:
+        path: "{{ pangolin_dir }}/docker-compose.yml"
+        regexp: '{{ item.pattern }}'
+        replace: '{{ item.replacement }}'
+      loop:
+        - { pattern: 'pangolin:[^\s]+', replacement: 'pangolin:{{ pangolin_tag }}' }
+        - { pattern: 'gerbil:[^\s]+', replacement: 'gerbil:{{ gerbil_tag }}' }
+        - { pattern: 'traefik:[^\s]+', replacement: 'traefik:{{ traefik_tag }}' }
+
+    - name: Pull updated images
+      community.docker.docker_compose_v2_pull:
+        project_src: "{{ pangolin_dir }}"
+
+    - name: Start stack and run migrations
+      community.docker.docker_compose_v2:
+        project_src: "{{ pangolin_dir }}"
+        state: present
+        recreate: always
