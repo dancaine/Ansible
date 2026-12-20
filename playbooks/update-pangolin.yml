@@ -2,8 +2,8 @@
   hosts: pangolin
   become: true
   vars:
-    pangolin_dir: /opt/pangolin
-    backup_dir: "/opt/pangolin-backups/{{ ansible_date_time.iso8601_basic_short }}"
+    pangolin_dir: /root/config
+    backup_dir: "/root/pangolin-backups/{{ ansible_date_time.iso8601_basic_short }}"
     pangolin_tag: "latest"   # pin a release tag; keep -ee / -postgresql suffixes
     gerbil_tag: "latest"
     traefik_tag: "latest"
