@@ -34,7 +34,7 @@
                   send "\r"
                   exp_continue
               }    
-              -re "<Update Nginx configuration?>" {
+              -re "💡   The Nginx configuration may need to be updated for new features to work." {
                   send "y\r"
                   exp_continue    
               }
