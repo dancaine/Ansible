@@ -1,0 +1,6 @@
+- hosts: all
+  become: yes
+  tasks:
+    # Run Upgrade Netbird Script
+    - name: Update Proxmox LXC Software
+      ansible.builtin.shell: update
