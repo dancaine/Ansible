@@ -1,5 +1,5 @@
 ---
-- name: Update Community Scripts LXCs via expect
+- name: Update Termix LXC via expect
   hosts: all
   gather_facts: no
  
@@ -34,7 +34,7 @@
                   send "\r"
                   exp_continue
               }    
-              -re "💡   The Nginx configuration may need to be updated for new features to work." {
+              -re "Update Nginx configuration" {
                   send "y\r"
                   exp_continue    
               }
