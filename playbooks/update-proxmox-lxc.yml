@@ -1,6 +1,6 @@
 ---
 - name: Update Community Scripts LXCs via expect
-  hosts: community_scripts
+  hosts: all
   gather_facts: no
  
   tasks:
