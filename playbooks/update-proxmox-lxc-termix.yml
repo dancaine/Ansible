@@ -26,14 +26,6 @@
                   send "1\r"
                   exp_continue
               }
-              -re "Continue.*anyway" {
-                  send "y\r"
-                  exp_continue
-              }
-              -re "<Ok>" {
-                  send "\r"
-                  exp_continue
-              }    
               -re "Update Nginx configuration" {
                   send "y\r"
                   exp_continue    
