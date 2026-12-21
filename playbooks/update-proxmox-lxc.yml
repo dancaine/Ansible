@@ -33,9 +33,6 @@
               -re "<Ok>" {
                   send "\r"
                   exp_continue
-              -re "<Update Nginx configuration?" {
-                  send "y\r"
-                  exp_continue    
               }
           }
  
