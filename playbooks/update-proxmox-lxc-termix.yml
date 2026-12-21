@@ -34,7 +34,7 @@
                   send "\r"
                   exp_continue
               }    
-              -re "<Update Nginx configuration? [Y/n] (auto-y in 60s):" {
+              -re "Update Nginx configuration? [Y/n] (auto-y in 60s):" {
                   send "y\r"
                   exp_continue    
               }
