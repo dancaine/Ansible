@@ -1,5 +1,5 @@
 ---
-- name: Update Community Scripts LXCs via expect
+- name: Update Termix Community Script LXCs via expect
   hosts: all
   gather_facts: no
  
