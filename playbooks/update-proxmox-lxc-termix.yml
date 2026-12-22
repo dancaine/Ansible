@@ -1,5 +1,5 @@
 ---
-- name: Update Termix LXC via expect
+- name: Update Community Scripts LXCs via expect
   hosts: all
   gather_facts: no
  
@@ -16,7 +16,7 @@
         mode: "0755"
         content: |
           #!/usr/bin/env expect
-          set timeout 60
+          set timeout 600
           log_user 1
  
           spawn update
@@ -26,9 +26,13 @@
                   send "1\r"
                   exp_continue
               }
-              -re "Update Nginx configuration" {
+              -re "Continue.*anyway" {
                   send "y\r"
-                  exp_continue    
+                  exp_continue
+              }
+              -re "<Ok>" {
+                  send "\r"
+                  exp_continue
               }
           }
  
